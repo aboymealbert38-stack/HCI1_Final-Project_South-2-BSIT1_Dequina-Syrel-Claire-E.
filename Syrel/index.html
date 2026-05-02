@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Syrel Clair Dequiña | Portfolio</title>
+    
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        themePink: '#ffe1e8',
+                        themeLight: '#fff6f8',
+                        themeDarkPink: '#e8879d'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom External CSS mapped to your folder structure -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-themeLight text-gray-800 font-sans overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-themePink py-4 px-8 flex justify-between items-center z-40 shadow-sm">
+        <div class="text-xl font-bold tracking-tighter">&lt;Qwerty/&gt;</div>
+        <div class="hidden md:flex space-x-8 items-center text-sm font-medium">
+            <a href="#about" class="hover:text-themeDarkPink transition">About</a>
+            <a href="#skills" class="hover:text-themeDarkPink transition">Skills</a>
+            <a href="#projects" class="hover:text-themeDarkPink transition">Projects</a>
+            <button onclick="toggleContact()" class="border-2 border-gray-800 px-5 py-2 rounded hover:bg-gray-800 hover:text-white transition shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-none translate-x-0 hover:translate-x-[4px] hover:translate-y-[4px]">
+                Contact Me
+            </button>
+        </div>
+    </nav>
+
+    <!-- Contact Sidebar Overlay -->
+    <div id="contactOverlay" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden transition-opacity" onclick="toggleContact()"></div>
+    
+    <!-- Contact Sidebar -->
+    <div id="contactSidebar" class="fixed top-0 right-0 h-full w-80 bg-themePink p-8 shadow-2xl z-50 transform translate-x-full transition-transform duration-300">
+        <button onclick="toggleContact()" class="absolute top-4 right-6 text-2xl font-bold text-gray-600 hover:text-black">&times;</button>
+        <h3 class="text-2xl font-bold mb-6 mt-8">Get In Touch</h3>
+        <ul class="space-y-4 mb-8">
+            <li><i class="fas fa-envelope mr-3"></i> contact@example.com</li>
+            <li><i class="fas fa-phone mr-3"></i> +63 912 345 6789</li>
+            <li><i class="fas fa-map-marker-alt mr-3"></i> Philippines</li>
+        </ul>
+        <h4 class="font-bold mb-4">Social Media</h4>
+        <div class="flex space-x-4 text-2xl text-themeDarkPink">
+            <!-- Added Facebook Link Here -->
+            <a href="https://www.facebook.com/syrel.dequina.5" target="_blank" rel="noopener noreferrer" class="hover:text-gray-800"><i class="fab fa-facebook"></i></a>
+            <a href="#" class="hover:text-gray-800"><i class="fab fa-github"></i></a>
+            <a href="#" class="hover:text-gray-800"><i class="fab fa-linkedin"></i></a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen flex items-center pt-20 px-8 md:px-24 bg-themePink">
+        <div class="flex flex-col md:flex-row items-center justify-between w-full">
+            <div class="md:w-1/2 space-y-6">
+                <h1 class="text-5xl md:text-6xl font-extrabold text-gray-900 leading-tight">
+                    Hi, I'm <span class="text-themeDarkPink text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-red-400">Syrel Clair<br>Dequiña</span>
+                </h1>
+                <h2 class="text-2xl md:text-3xl text-gray-700 font-medium">
+                    Aspiring <span id="typewriter" class="font-bold text-gray-900"></span><span class="typing-cursor">&nbsp;</span>
+                </h2>
+                <p class="text-gray-600 text-lg">Your vision, my code.</p>
+                <a href="#projects" class="inline-block mt-4 text-themeDarkPink font-semibold flex items-center group">
+                    View my work 
+                    <i class="fas fa-arrow-right ml-2 transform group-hover:translate-x-2 transition"></i>
+                </a>
+            </div>
+            <div class="md:w-1/2 flex justify-center mt-12 md:mt-0">
+                <div class="polaroid w-64 md:w-80">
+                    <!-- Linked to your local image folder -->
+                    <img src="Image/Syrel.jpg" alt="Profile" class="w-full h-auto object-cover rounded bg-white min-h-[300px]">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-16 bg-white px-8 md:px-24 border-b border-gray-100">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+            <div class="p-6 border border-gray-200 rounded-xl hover:shadow-lg transition">
+                <i class="fas fa-code text-3xl mb-4 text-themeDarkPink"></i>
+                <h3 class="font-bold text-lg mb-2">Clean Foundation</h3>
+                <p class="text-sm text-gray-500">Writing well-structured, semantic HTML and CSS to create solid, maintainable codebases from scratch.</p>
+            </div>
+            <div class="p-6 border border-gray-200 rounded-xl hover:shadow-lg transition">
+                <i class="fas fa-palette text-3xl mb-4 text-themeDarkPink"></i>
+                <h3 class="font-bold text-lg mb-2">Creative Design</h3>
+                <p class="text-sm text-gray-500">Combining my passion for drawing with modern UI styling to craft visually appealing and accessible layouts.</p>
+            </div>
+            <div class="p-6 border border-gray-200 rounded-xl hover:shadow-lg transition">
+                <i class="fas fa-cubes text-3xl mb-4 text-themeDarkPink"></i>
+                <h3 class="font-bold text-lg mb-2">Interactive Elements</h3>
+                <p class="text-sm text-gray-500">Using JavaScript to add dynamic features, animations, and interactive components that enhance the user experience.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 px-8 md:px-24 bg-white">
+        <h2 class="text-4xl font-bold text-center mb-16">About Me</h2>
+        <div class="flex flex-col md:flex-row items-center gap-12 max-w-5xl mx-auto">
+            <div class="md:w-full space-y-4 text-gray-600 text-lg leading-relaxed text-center">
+                <p>Hi! I'm <strong>Syrel Clair Dequiña</strong>, a 19-year-old student at PHINMA deeply passionate about front-end web development. I am currently honing my skills in HTML, CSS, and JavaScript within VS Code, focusing on transforming creative ideas into functional, accessible designs.</p>
+                <p>Beyond coding, I have a strong passion for drawing, which naturally enhances my eye for web design and aesthetics. In my free time, I love engaging my mind by playing chess and solving math problems, or simply unwinding by watching my favorite shows.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 px-8 md:px-24 bg-themePink text-center">
+        <h2 class="text-4xl font-bold mb-6">My Tech Stack</h2>
+        <p class="max-w-3xl mx-auto text-gray-700 mb-12">I am actively learning and building projects to solidify my foundation in web development, creating responsive and visually engaging websites.</p>
+        
+        <div class="flex flex-wrap justify-center gap-8 text-6xl">
+            <i class="fab fa-html5 text-orange-500 hover:scale-110 transition cursor-pointer" title="HTML5"></i>
+            <i class="fab fa-css3-alt text-blue-500 hover:scale-110 transition cursor-pointer" title="CSS3"></i>
+            <i class="fab fa-js text-yellow-400 hover:scale-110 transition cursor-pointer" title="JavaScript"></i>
+            <i class="fab fa-github text-gray-800 hover:scale-110 transition cursor-pointer" title="Git"></i>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 px-8 md:px-24 bg-white">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold mb-4">My Projects</h2>
+            <p class="text-gray-600 max-w-2xl mx-auto">I am currently building my foundational skills. Here is the first live project I am actively working on!</p>
+        </div>
+
+        <div class="grid grid-cols-1 max-w-md mx-auto">
+            <!-- Project Card 1 -->
+            <div class="bg-themeLight rounded-xl overflow-hidden shadow-md hover:shadow-xl transition border border-gray-100">
+                <div class="p-6">
+                    <h3 class="font-bold text-xl mb-2">Personal Portfolio Website</h3>
+                    <p class="text-gray-600 text-sm mb-4 h-20">A custom-built portfolio site created from scratch to showcase my educational background, technical skills, and continuous learning journey.</p>
+                    <div class="flex gap-2 mb-4">
+                        <span class="text-xs font-semibold bg-orange-100 text-orange-600 px-2 py-1 rounded">HTML</span>
+                        <span class="text-xs font-semibold bg-blue-100 text-blue-600 px-2 py-1 rounded">CSS</span>
+                        <span class="text-xs font-semibold bg-yellow-100 text-yellow-700 px-2 py-1 rounded">JavaScript</span>
+                    </div>
+                    <a href="#" class="block text-center w-full border border-themeDarkPink text-themeDarkPink py-2 rounded hover:bg-themeDarkPink hover:text-white transition font-semibold">View Project</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12 px-8 md:px-24">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8 border-b border-gray-700 pb-8">
+            <div>
+                <h3 class="text-xl font-bold mb-4">Syrel Clair Dequiña</h3>
+                <p class="text-gray-400 text-sm">Aspiring Frontend Developer focused on creating accessible, clean, and modern web layouts.</p>
+            </div>
+            <div>
+                <h3 class="text-xl font-bold mb-4">Quick Links</h3>
+                <ul class="space-y-2 text-sm text-gray-400">
+                    <li><a href="#about" class="hover:text-white">About</a></li>
+                    <li><a href="#skills" class="hover:text-white">Skills</a></li>
+                    <li><a href="#projects" class="hover:text-white">Projects</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="text-xl font-bold mb-4">Connect</h3>
+                <div class="flex space-x-4 text-xl text-gray-400">
+                    <!-- Added Facebook Link Here too -->
+                    <a href="https://www.facebook.com/syrel.dequina.5" target="_blank" rel="noopener noreferrer" class="hover:text-white"><i class="fab fa-facebook"></i></a>
+                    <a href="#" class="hover:text-white"><i class="fab fa-github"></i></a>
+                    <a href="#" class="hover:text-white"><i class="fab fa-linkedin"></i></a>
+                    <a href="#" class="hover:text-white"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="text-center text-gray-500 text-sm">
+            &copy; 2026 Syrel Clair Dequiña. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Linked to your root script file -->
+    <script src="script.js"></script>
+</body>
+</html>
